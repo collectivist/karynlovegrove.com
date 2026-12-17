@@ -12,3 +12,16 @@ document.addEventListener('keydown', function (e) {
     location.hash = '';
   }
 });
+
+// Closing a panel goes to "#", which would jump the grid back to the top.
+// Remember where the grid was scrolled and put it back.
+var gridY = window.scrollY;
+window.addEventListener('scroll', function () {
+  if (!document.querySelector('.panel:target')) gridY = window.scrollY;
+}, { passive: true });
+window.addEventListener('hashchange', function (e) {
+  var from = e.oldURL.split('#')[1];
+  if (!document.querySelector('.panel:target') && (from === 'about' || from === 'contact')) {
+    window.scrollTo(0, gridY);
+  }
+});

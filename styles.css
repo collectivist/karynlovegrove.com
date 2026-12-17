@@ -11,7 +11,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* Reserve the scrollbar's space so locking scroll under a panel doesn't shift the layout */
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 
 html:has(.panel:target) { overflow: hidden; }
 
