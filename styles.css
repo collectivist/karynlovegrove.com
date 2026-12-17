@@ -1,0 +1,204 @@
+/* Karyn Lovegrove Art Advisory */
+
+:root {
+  --ink: #003232;
+  --paper: #fff;
+  --col: 317px;
+  --row: 205px;
+  --gap: 4px;
+  --header-h: 139px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Reserve the scrollbar's space so locking scroll under a panel doesn't shift the layout */
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+
+html:has(.panel:target) { overflow: hidden; }
+
+body {
+  margin: 0;
+  padding: var(--header-h) 20px 20px;
+  font: 400 12px/17px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+a { color: var(--ink); text-decoration: underline; }
+a:hover { text-decoration: none; }
+
+h1, h2 {
+  margin: 38px 0 8px;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+p { margin: 0 0 17px; }
+
+/* Header ----------------------------------------------------------- */
+
+.site-header {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  padding: 20px;
+  text-align: center;
+  text-transform: uppercase;
+  background: var(--paper);
+}
+
+.logo {
+  margin: 10px 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.logo a { text-decoration: none; }
+
+.site-nav { margin-bottom: 11px; }
+
+.site-nav a,
+.panel-close span {
+  display: inline-block;
+  padding: 2px 0;
+  line-height: 1;
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+}
+
+.site-nav a { margin: 0 8px; }
+
+.site-nav a:hover,
+.panel-close:hover span,
+body:not(:has(.panel:target)) [data-nav="home"],
+body:has(#about:target) [data-nav="about"],
+body:has(#contact:target) [data-nav="contact"] {
+  border-bottom-color: var(--ink);
+}
+
+/* Image grid ------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), var(--col));
+  grid-auto-rows: var(--row);
+  grid-auto-flow: dense;
+  gap: var(--gap);
+  justify-content: center;
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.tile.large { grid-column: span 2; grid-row: span 2; }
+.tile.small.portrait { grid-row: span 2; }
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Colour field: shown on hover and while an image is still loading */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 600ms;
+}
+
+.tile:hover::after,
+.js .tile:not(.loaded)::after {
+  opacity: 1;
+  transition: none;
+}
+
+@media (min-width: 693px)  { .grid { --cols: 2; } }
+@media (min-width: 1018px) { .grid { --cols: 3; } }
+@media (min-width: 1351px) { .grid { --cols: 4; } }
+
+/* Phones: one fluid column, tiles keep the desktop proportions */
+@media (max-width: 692px) {
+  :root { --header-h: 105px; }
+  body { padding: var(--header-h) 10px 10px; }
+  .site-header { left: 0; right: 0; }
+  .grid {
+    grid-template-columns: minmax(0, 480px);
+    grid-auto-rows: auto;
+  }
+  .tile, .tile.large { grid-column: auto; grid-row: auto; aspect-ratio: 317 / 205; }
+  .tile.small.portrait { aspect-ratio: 317 / 414; }
+}
+
+/* About / Contact panels ------------------------------------------- */
+
+.panel {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  overflow: auto;
+  text-align: center;
+  background: var(--paper);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s linear, visibility 0s .2s;
+}
+
+.panel:target {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .2s linear;
+}
+
+.panel:focus { outline: none; }
+
+.panel-body {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: var(--header-h) 20px 80px;
+}
+
+.panel-body p { font-size: 19px; line-height: 30px; }
+.panel-body h2:first-child { margin-top: 8px; }
+
+@media (max-width: 692px) {
+  .panel-body { padding-bottom: 120px; }
+}
+
+.panel-close {
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  display: none;
+  padding: 12px;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--paper);
+}
+
+body:has(.panel:target) .panel-close { display: block; }
+
+@media (max-width: 692px) {
+  .panel-close { left: 0; right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile::after, .panel { transition: none !important; }
+}
