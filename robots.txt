@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.karynlovegrove.com/sitemap.xml
+Sitemap: https://karynlovegrove.com/sitemap.xml
